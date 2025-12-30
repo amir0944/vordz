@@ -64,8 +64,8 @@ export default function App() {
 
       const lowerWord = word.toLowerCase();
       const userDict = loadUserDictionary();
-      const finalTranslation =
-        userDict[lowerWord] || builtInDictionary[lowerWord] || "";
+      const allDict = { ...builtInDictionary, ...userDict };
+      const finalTranslation = allDict[lowerWord] || "";
 
       if (finalTranslation) {
         setTranslation(finalTranslation);
@@ -101,9 +101,8 @@ export default function App() {
   const closeModal = () => setShowModal(false);
 
   const userDict = loadUserDictionary();
-  const savedWords = Object.entries(userDict).sort(([a], [b]) =>
-    a.localeCompare(b)
-  );
+  const allWords = { ...builtInDictionary, ...userDict };
+  const savedWords = Object.entries(allWords).sort(([a], [b]) => a.localeCompare(b));
 
   useEffect(() => {
     fetchFact();
@@ -122,6 +121,25 @@ export default function App() {
 
   return (
     <div style={styles.container}>
+      {/* برف‌ها */}
+      <div style={snowStyles.snowflakes}>
+        {Array.from({ length: 50 }).map((_, i) => (
+          <div
+            key={i}
+            style={{
+              ...snowStyles.snowflake,
+              left: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 5}s`,
+              animationDuration: `${3 + Math.random() * 7}s`,
+              fontSize: `${0.5 + Math.random() * 1}rem`,
+              opacity: 0.7 + Math.random() * 0.3,
+            }}
+          >
+            ❄
+          </div>
+        ))}
+      </div>
+
       <a
         href="https://github.com/amir0944"
         target="_blank"
@@ -149,7 +167,9 @@ export default function App() {
 
         {randomWord && (
           <div style={styles.translationSection}>
-            {translation && <p style={styles.translationText}>{translation}</p>}
+            {translation && (
+              <p style={styles.translationText}>{translation}</p>
+            )}
 
             {showInput && (
               <div style={styles.inputWrapper}>
@@ -160,10 +180,7 @@ export default function App() {
                   placeholder="ترجمه فارسی کلمه را وارد کنید..."
                   style={styles.input}
                 />
-                <button
-                  onClick={handleSaveTranslation}
-                  style={styles.saveButton}
-                >
+                <button onClick={handleSaveTranslation} style={styles.saveButton}>
                   ذخیره
                 </button>
               </div>
@@ -211,9 +228,10 @@ const styles = {
     color: "#fff",
     padding: "20px",
     textAlign: "center",
-    background: "#0f172a",
-    fontFamily: '"Vazirmatn", "Segoe UI", Tahoma, sans-serif',
+    background: "#0c111a",
+    // fontFamily: '"Vazirmatn", "Segoe UI", Tahoma, sans-serif",
     position: "relative",
+    overflow: "hidden",
   },
   github: {
     position: "absolute",
@@ -222,6 +240,7 @@ const styles = {
     color: "#fff",
     cursor: "pointer",
     opacity: 0.8,
+    zIndex: 10,
   },
   wordsButton: {
     position: "absolute",
@@ -239,6 +258,7 @@ const styles = {
     cursor: "pointer",
     opacity: 0.9,
     transition: "opacity 0.2s, background 0.2s",
+    zIndex: 10,
   },
   card: {
     display: "flex",
@@ -250,6 +270,7 @@ const styles = {
     width: "90%",
     maxWidth: "600px",
     boxShadow: "0 8px 24px rgba(0,0,0,0.3)",
+    zIndex: 10,
   },
   header: {
     display: "flex",
@@ -404,5 +425,25 @@ const styles = {
     textAlign: "center",
     fontStyle: "italic",
     padding: "20px",
+  },
+};
+
+// استایل برف
+const snowStyles = {
+  snowflakes: {
+    position: "fixed",
+    top: 0,
+    left: 0,
+    width: "100vw",
+    height: "100vh",
+    pointerEvents: "none",
+    zIndex: 1,
+  },
+  snowflake: {
+    position: "absolute",
+    top: "-20px",
+    color: "#fff",
+    userSelect: "none",
+    animation: "fall linear infinite",
   },
 };

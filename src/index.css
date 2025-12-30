@@ -1,5 +1,9 @@
 @import "tailwindcss";
 body {
-  
   background-color: #0f172a;
+}
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(360deg);
+  }
 }
